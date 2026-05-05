@@ -1,0 +1,290 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.mod{font-family:var(--font-sans);padding:1.5rem 0}
+.top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.mod-title{font-size:13px;font-weight:500;color:var(--color-text-secondary)}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-bar{width:120px;height:4px;background:var(--color-border-tertiary);border-radius:2px}
+.prog-fill{height:100%;border-radius:2px;background:#1D9E75;transition:width 0.4s}
+.prog-txt{font-size:12px;color:var(--color-text-secondary)}
+.section{display:none}
+.section.active{display:block}
+.slide-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem}
+.slide-tag{font-size:11px;color:#085041;background:#E1F5EE;padding:3px 10px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:0.75rem}
+.slide-h{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.5rem;line-height:1.4}
+.slide-body{font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.key-points{margin-top:1rem;display:grid;gap:8px}
+.kp{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.6rem 0.9rem;font-size:13px;color:var(--color-text-primary);line-height:1.5;border-left:3px solid #1D9E75;border-radius:0}
+.slide-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
+.snav-btn{padding:0.5rem 1rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;cursor:pointer}
+.snav-btn:disabled{opacity:0.4;cursor:default}
+.snav-btn.primary{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.snav-dots{display:flex;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--color-border-secondary)}
+.dot.active{background:#1D9E75}
+.scenario-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem;border:0.5px solid var(--color-border-tertiary)}
+.scene-label{font-size:11px;color:#712B13;background:#FAECE7;padding:3px 10px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:0.75rem}
+.scene-text{font-size:14px;color:var(--color-text-primary);line-height:1.6;margin-bottom:1rem}
+.scene-opts{display:grid;gap:7px}
+.sopt{padding:0.65rem 1rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;cursor:pointer;text-align:left;line-height:1.4}
+.sopt:hover:not(:disabled){background:var(--color-background-secondary)}
+.sopt.correct{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.sopt.wrong{background:#FCEBEB;border-color:#F09595;color:#501313}
+.sopt:disabled{cursor:default}
+.sfeedback{font-size:13px;line-height:1.6;padding:0.75rem 1rem;border-radius:var(--border-radius-md);margin-top:0.75rem;display:none}
+.sfeedback.show{display:block}
+.sfeedback.ok{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5}
+.sfeedback.bad{background:#FCEBEB;color:#501313;border:0.5px solid #F09595}
+.quiz-q{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.quiz-q-text{font-size:15px;color:var(--color-text-primary);line-height:1.6;margin-bottom:1rem}
+.quiz-opts{display:grid;gap:7px}
+.qopt{padding:0.6rem 1rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;cursor:pointer;text-align:left}
+.qopt:hover:not(:disabled){border-color:var(--color-border-primary)}
+.qopt.qcorrect{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.qopt.qwrong{background:#FCEBEB;border-color:#F09595;color:#501313}
+.cert-wrap{text-align:center;padding:2rem 1rem}
+.cert-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:2rem;max-width:480px;margin:0 auto}
+.cert-score{font-size:48px;font-weight:500;color:#1D9E75;line-height:1}
+.cert-label{font-size:14px;color:var(--color-text-secondary);margin:0.5rem 0 1.5rem}
+.cert-name{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.25rem}
+.cert-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.badge{font-size:11px;padding:4px 10px;border-radius:var(--border-radius-md);background:#E1F5EE;color:#085041}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1rem}
+.menu-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;cursor:pointer;transition:border-color 0.15s}
+.menu-card:hover{border-color:var(--color-border-primary)}
+.menu-card.done{border-color:#5DCAA5}
+.menu-icon{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;font-size:16px}
+.menu-card-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.menu-card-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.welcome-h{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.5rem}
+.welcome-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1.5rem}
+.start-btn{padding:0.65rem 1.5rem;border-radius:var(--border-radius-md);background:#1D9E75;border:none;color:#fff;font-size:14px;cursor:pointer;font-weight:500}
+</style>
+
+<div class="mod">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Тренінговий модуль: Основи убезпечення для нових волонтерів та персоналу</h2>
+
+<div class="top-nav">
+  <span class="mod-title">Основи убезпечення — Caritas-Spes Ukraine</span>
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="gProgress" style="width:0%"></div></div>
+    <span class="prog-txt" id="gProgTxt">0%</span>
+  </div>
+</div>
+
+<div id="s-welcome" class="section active">
+  <div class="welcome-h">Ласкаво просимо до тренінгу</div>
+  <div class="welcome-sub">Цей модуль охоплює базові принципи убезпечення та захисту для всіх, хто працює або волонтерить в організації. Тренінг складається з чотирьох частин: теоретичні слайди, практичні сценарії, фінальний квіз та сертифікат.</div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card" id="mc1" onclick="goSection('s-slides')">
+      <div class="menu-icon" style="background:#E1F5EE;color:#085041">1</div>
+      <div class="menu-card-title">Теорія</div>
+      <div class="menu-card-sub">6 слайдів</div>
+    </div>
+    <div class="menu-card" id="mc2" onclick="tryGo('s-scenarios',1)">
+      <div class="menu-icon" style="background:#FAECE7;color:#712B13">2</div>
+      <div class="menu-card-title">Сценарії</div>
+      <div class="menu-card-sub">3 кейси</div>
+    </div>
+    <div class="menu-card" id="mc3" onclick="tryGo('s-quiz',2)">
+      <div class="menu-icon" style="background:#EEEDFE;color:#3C3489">3</div>
+      <div class="menu-card-title">Фінальний квіз</div>
+      <div class="menu-card-sub">6 запитань</div>
+    </div>
+    <div class="menu-card" id="mc4" onclick="tryGo('s-cert',3)">
+      <div class="menu-icon" style="background:#FAC775;color:#633806">4</div>
+      <div class="menu-card-title">Сертифікат</div>
+      <div class="menu-card-sub">Після квізу</div>
+    </div>
+  </div>
+  <button class="start-btn" onclick="goSection('s-slides')">Розпочати тренінг</button>
+</div>
+
+<div id="s-slides" class="section">
+  <div id="slideContent"></div>
+  <div class="slide-nav">
+    <button class="snav-btn" id="slidePrev" onclick="slideNav(-1)">← Назад</button>
+    <div class="snav-dots" id="slideDots"></div>
+    <button class="snav-btn primary" id="slideNext" onclick="slideNav(1)">Далі →</button>
+  </div>
+</div>
+
+<div id="s-scenarios" class="section">
+  <div id="sceneContent"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem">
+    <button class="snav-btn" onclick="goSection('s-welcome')">← Меню</button>
+    <button class="snav-btn primary" id="sceneNextBtn" onclick="sceneNav()" style="display:none">Наступний кейс →</button>
+  </div>
+</div>
+
+<div id="s-quiz" class="section">
+  <div id="quizContent"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem">
+    <button class="snav-btn" onclick="goSection('s-welcome')">← Меню</button>
+    <button class="snav-btn primary" id="quizNextBtn" onclick="quizNav()" style="display:none">Далі →</button>
+  </div>
+</div>
+
+<div id="s-cert" class="section">
+  <div class="cert-wrap">
+    <div class="cert-card">
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Caritas-Spes Ukraine — Сертифікат проходження</div>
+      <div class="cert-score" id="certScore">—</div>
+      <div class="cert-label" id="certLabel">балів з 6</div>
+      <div class="cert-name">Модуль: Основи убезпечення</div>
+      <div class="cert-sub">Базовий рівень · Новий персонал та волонтери</div>
+      <div class="badge-row">
+        <span class="badge">Принципи убезпечення</span>
+        <span class="badge">Поведінковий кодекс</span>
+        <span class="badge">Конфіденційність</span>
+        <span class="badge">Механізм скарг</span>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem" id="certDate"></div>
+      <button class="snav-btn" onclick="goSection('s-welcome')">На головну</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const slides=[
+  {tag:"Що таке убезпечення?",h:"Визначення та мета",body:"Убезпечення (safeguarding) — це сукупність заходів, які організація вживає, щоб захистити всіх людей, особливо вразливих — дітей, осіб з інвалідністю, людей похилого віку — від шкоди, зловживань та порушень прав.",points:["Захист — наш обов'язок, а не опція","Вразливість підвищується в умовах кризи","Убезпечення стосується всіх: персоналу, волонтерів, партнерів"]},
+  {tag:"Принципи убезпечення",h:"На чому ґрунтується наша робота",body:"Ефективне убезпечення базується на чотирьох ключових принципах, які визначають нашу поведінку в будь-якій ситуації.",points:["Не нашкодь (Do No Harm) — аналізуй наслідки своїх дій","Конфіденційність — захищай персональні дані бенефіціарів","Підзвітність — дотримуйся правил і звітуй про порушення","Участь — залучай громаду до прийняття рішень"]},
+  {tag:"Типи шкоди",h:"Що ми маємо попереджати",body:"Шкода може бути фізичною, психологічною, сексуальною або фінансовою. В гуманітарному контексті найчастіше зустрічаються такі ризики:",points:["Фізичне та психологічне насильство","Сексуальна експлуатація та зловживання (SEA)","Дискримінація за будь-якою ознакою","Зловживання владою або ресурсами організації"]},
+  {tag:"Поведінковий кодекс",h:"Що можна і чого не можна",body:"Кодекс поведінки — це чіткий перелік стандартів, яких зобов'язаний дотримуватись кожен представник організації.",points:["Не залишати дитину наодинці з дорослим без дозволу","Не фотографувати бенефіціарів без офіційної згоди","Не використовувати ресурси організації у власних цілях","Не мати романтичних чи сексуальних стосунків з бенефіціарами"]},
+  {tag:"Механізм скарг",h:"Як повідомляти про порушення",body:"Кожна людина — бенефіціар, волонтер або співробітник — має право безпечно повідомити про свої занепокоєння. Механізм зворотного зв'язку та скарг (CFRM) гарантує це.",points:["Скарги приймаються анонімно або конфіденційно","Жодних негативних наслідків за добросовісне звернення","Відповідальна особа з убезпечення розглядає всі звернення","Результати розгляду повідомляються заявнику"]},
+  {tag:"Твоя роль",h:"Що робити, якщо ти щось помітив/ла",body:"Ти не зобов'язаний/на розслідувати — але зобов'язаний/на повідомити. Твоя роль — спостерігати, фіксувати та передавати інформацію уповноваженій особі.",points:["Зафіксуй: що, де, коли, хто","Повідом відповідальній особі з убезпечення","Зберігай конфіденційність — не обговорюй з колегами без потреби","Підтримай людину, але не обіцяй того, чого не знаєш"]}
+];
+
+const scenarios=[
+  {tag:"Кейс 1: Спостереження",text:"Ти помічаєш, що колега регулярно залишається наодинці з дітьми-бенефіціарами в кімнаті із закритими дверима. На твоє запитання він каже, що просто допомагає з домашнім завданням. Як ти вчиниш?",opts:["Не буду втручатися — він добра людина і я йому довіряю","Зачекаю, чи не повториться це ще раз, перш ніж діяти","Повідомлю відповідальну особу з убезпечення і задокументую спостереження","Сам/сама поговорю з колегою і попрошу більше так не робити"],correct:2,fb:"Правильно. Навіть якщо намір добрий, перебування наодинці з дитиною у закритому приміщенні є ризиком. Повідомити — це не донести, це захистити всіх: і дитину, і колегу."},
+  {tag:"Кейс 2: Розкриття інформації",text:"Жінка-бенефіціарка під час прийому тихо каже тобі, що чоловік б'є її вдома, але просить нікому не говорити — вона боїться. Що ти зробиш насамперед?",opts:["Збережу таємницю — вона так просила і я поважаю її рішення","Одразу зателефоную поліції без її відома","Поясню, що не можу зберігати таємницю в ситуаціях загрози безпеці, та запропоную підтримку і направлення","Запишу у звіт і нічого не робитиму до наради команди"],correct:2,fb:"Правильно. Конфіденційність не абсолютна. Важливо бути чесним/чесною з людиною, пояснити межі та запропонувати безпечне направлення до фахівців."},
+  {tag:"Кейс 3: Цифрова безпека",text:"Волонтер робить фото під час заходу та публікує їх у своєму Instagram з підписом 'Допомагаємо переселенцям у Харкові'. На фото видно обличчя дітей та назву укриття. Що тут порушено?",opts:["Нічого — він популяризує роботу організації","Лише правила Instagram щодо публікацій з дітьми","Захист персональних даних, безпека бенефіціарів і поведінковий кодекс організації","Тільки якщо батьки не давали дозволу"],correct:2,fb:"Правильно. Публікація фото без згоди, розкриття локації та ідентифікація вразливих осіб — потрійне порушення: конфіденційності, безпеки та кодексу поведінки."}
+];
+
+const quizQs=[
+  {q:"Хто несе відповідальність за убезпечення в організації?",opts:["Лише керівник","Лише відповідальна особа з убезпечення","Кожен співробітник та волонтер","Лише соціальні працівники"],correct:2},
+  {q:"Що таке SEA?",opts:["Стандарти екологічного аудиту","Сексуальна експлуатація та зловживання","Система електронного адміністрування","Соціально-економічна адаптація"],correct:1},
+  {q:"Якщо бенефіціар скаржиться на поведінку колеги, ти повинен/повинна...",opts:["Захистити репутацію колеги","Вислухати та направити до відповідальної особи з убезпечення","Переконати бенефіціара не скаржитися","Самостійно вирішити ситуацію"],correct:1},
+  {q:"Принцип «не нашкодь» означає...",opts:["Уникати будь-яких ризиків","Не втручатися у конфлікти","Аналізувати потенційні негативні наслідки нашої діяльності","Не надавати медичну допомогу без ліцензії"],correct:2},
+  {q:"Чи можна фотографувати бенефіціарів для особистих соцмереж?",opts:["Так, якщо фото гарні","Так, якщо вони не проти","Ні — потрібна офіційна письмова згода і публікація через канали організації","Так, якщо не видно обличчя"],correct:2},
+  {q:"Як правильно реагувати на підозру у порушенні?",opts:["Зачекати і поспостерігати ще","Розпитати підозрюваного напряму","Зафіксувати та повідомити відповідальну особу","Обговорити з усією командою"],correct:2}
+];
+
+let slideIdx=0, sceneIdx=0, quizIdx=0, quizScore=0;
+let doneFlags=[false,false,false];
+let sceneAnswered=false, quizAnswered=false;
+
+function setProgress(){
+  const done=doneFlags.filter(Boolean).length;
+  const pct=Math.round(done/3*100);
+  document.getElementById('gProgress').style.width=pct+'%';
+  document.getElementById('gProgTxt').textContent=pct+'%';
+}
+
+function goSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='s-slides') renderSlide();
+  if(id==='s-scenarios') renderScene();
+  if(id==='s-quiz') renderQuiz();
+  if(id==='s-cert') renderCert();
+}
+
+function tryGo(id,step){
+  if(step===1 && !doneFlags[0]){alert('Спочатку пройди теоретичну частину.');return;}
+  if(step===2 && !doneFlags[1]){alert('Спочатку пройди практичні сценарії.');return;}
+  if(step===3 && !doneFlags[2]){alert('Спочатку пройди фінальний квіз.');return;}
+  goSection(id);
+}
+
+function renderSlide(){
+  const s=slides[slideIdx];
+  document.getElementById('slideContent').innerHTML=`<div class="slide-card"><span class="slide-tag">${s.tag}</span><div class="slide-h">${s.h}</div><div class="slide-body">${s.body}</div><div class="key-points">${s.points.map(p=>`<div class="kp">${p}</div>`).join('')}</div></div>`;
+  const dots=document.getElementById('slideDots');
+  dots.innerHTML=slides.map((_,i)=>`<div class="dot${i===slideIdx?' active':''}"></div>`).join('');
+  document.getElementById('slidePrev').disabled=slideIdx===0;
+  const nxt=document.getElementById('slideNext');
+  nxt.textContent=slideIdx===slides.length-1?'Перейти до сценаріїв →':'Далі →';
+}
+
+function slideNav(d){
+  slideIdx+=d;
+  if(slideIdx>=slides.length){doneFlags[0]=true;setProgress();markMenu(0);goSection('s-scenarios');return;}
+  if(slideIdx<0)slideIdx=0;
+  renderSlide();
+}
+
+function renderScene(){
+  sceneAnswered=false;
+  const sc=scenarios[sceneIdx];
+  document.getElementById('sceneContent').innerHTML=`<div class="scenario-box"><span class="scene-label">${sc.tag}</span><div class="scene-text">${sc.text}</div><div class="scene-opts">${sc.opts.map((o,i)=>`<button class="sopt" onclick="answerScene(${i})">${o}</button>`).join('')}</div><div class="sfeedback" id="sfb"></div></div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:0.5rem">Кейс ${sceneIdx+1} з ${scenarios.length}</div>`;
+  document.getElementById('sceneNextBtn').style.display='none';
+}
+
+function answerScene(idx){
+  if(sceneAnswered)return;
+  sceneAnswered=true;
+  const sc=scenarios[sceneIdx];
+  document.querySelectorAll('.sopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===sc.correct)b.classList.add('correct');
+    else if(i===idx)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('sfb');
+  fb.textContent=sc.fb;
+  fb.className='sfeedback show '+(idx===sc.correct?'ok':'bad');
+  document.getElementById('sceneNextBtn').style.display='block';
+  document.getElementById('sceneNextBtn').textContent=sceneIdx<scenarios.length-1?'Наступний кейс →':'Перейти до квізу →';
+}
+
+function sceneNav(){
+  sceneIdx++;
+  if(sceneIdx>=scenarios.length){doneFlags[1]=true;setProgress();markMenu(1);goSection('s-quiz');return;}
+  renderScene();
+}
+
+function renderQuiz(){
+  quizAnswered=false;
+  if(quizIdx>=quizQs.length){doneFlags[2]=true;setProgress();markMenu(2);goSection('s-cert');return;}
+  const q=quizQs[quizIdx];
+  document.getElementById('quizContent').innerHTML=`<div class="quiz-q"><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:0.5rem">Запитання ${quizIdx+1} з ${quizQs.length}</div><div class="quiz-q-text">${q.q}</div><div class="quiz-opts">${q.opts.map((o,i)=>`<button class="qopt" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div></div>`;
+  document.getElementById('quizNextBtn').style.display='none';
+}
+
+function answerQuiz(idx){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const q=quizQs[quizIdx];
+  if(idx===q.correct)quizScore++;
+  document.querySelectorAll('.qopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct)b.classList.add('qcorrect');
+    else if(i===idx)b.classList.add('qwrong');
+  });
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizNextBtn').textContent=quizIdx<quizQs.length-1?'Далі →':'Отримати сертифікат →';
+}
+
+function quizNav(){
+  quizIdx++;
+  renderQuiz();
+}
+
+function renderCert(){
+  document.getElementById('certScore').textContent=quizScore+'/'+quizQs.length;
+  const msgs=['Потрібно повторити матеріал','Є над чим попрацювати','Непоганий результат!','Добрий результат!','Відмінно!','Бездоганно!'];
+  document.getElementById('certLabel').textContent=msgs[quizScore]||'';
+  document.getElementById('certDate').textContent='Дата: '+new Date().toLocaleDateString('uk-UA');
+}
+
+function markMenu(idx){
+  const ids=['mc1','mc2','mc3','mc4'];
+  document.getElementById(ids[idx]).classList.add('done');
+}
+
+renderSlide();
+</script>
